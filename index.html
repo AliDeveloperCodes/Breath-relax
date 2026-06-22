@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- By Ali Ghandali -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BREATHE RELAX</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="title">Breathe Relax</div>
+
+    <div class="main">
+      <div class="main2">
+        <div class="circle" id="circle">
+          <div class="pointer">
+            <div class="moon"></div>
+          </div>
+
+          <div class="circle2"></div>
+
+          <div class="text1" id="text">HOLD</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const circle = document.getElementById("circle");
+      const text = document.getElementById("text");
+
+      function breathIn() {
+        circle.classList.remove("breathe-out");
+        circle.classList.add("breathe-in");
+
+        text.innerHTML = "BREATHE IN";
+      }
+
+      function hold() {
+        circle.classList.remove("breathe-in");
+        circle.classList.remove("breathe-out");
+
+        text.innerHTML = "HOLD";
+      }
+
+      function breathOut() {
+        circle.classList.remove("breathe-in");
+        circle.classList.add("breathe-out");
+
+        text.innerHTML = "BREATHE OUT";
+      }
+
+      /* first cycle */
+
+      breathIn();
+
+      setTimeout(() => {
+        hold();
+      }, 2000);
+
+      setTimeout(() => {
+        breathOut();
+      }, 3000);
+
+      /* repeating cycle */
+
+      setInterval(() => {
+        breathIn();
+
+        setTimeout(() => {
+          hold();
+        }, 2000);
+
+        setTimeout(() => {
+          breathOut();
+        }, 3000);
+      }, 5000);
+    </script>
+  </body>
+</html>
